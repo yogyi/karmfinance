@@ -61,7 +61,16 @@ export function EmiCalculator({
             }}
           >
             <SelectTrigger id="product" className="h-11 w-full">
-              <SelectValue />
+              <SelectValue>
+                {(value: string | null) =>
+                  ({
+                    "new-car": "New car",
+                    "used-car": "Used car",
+                    "two-wheeler": "Two-wheeler",
+                    commercial: "Commercial",
+                  }[value ?? ""] ?? "Choose product")
+                }
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="new-car">New car</SelectItem>

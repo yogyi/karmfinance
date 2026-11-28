@@ -57,7 +57,7 @@ export const loanProducts = [
     rateFrom: "12.00%",
     tenure: "12–60 months",
     image:
-      "https://images.unsplash.com/photo-1601584115197-04ecc1da5d92?auto=format&fit=crop&w=1600&q=80",
+      "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80",
   },
 ] as const;
 

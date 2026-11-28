@@ -9,8 +9,8 @@ export default function HomePage() {
     <>
       <section className="relative isolate min-h-[92vh] overflow-hidden bg-ink text-white">
         <Image
-          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=80"
-          alt="Vehicle on an open road at dusk"
+          src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=2400&q=80"
+          alt="Car driving on an open road"
           fill
           priority
           className="object-cover object-center"

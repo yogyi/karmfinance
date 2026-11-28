@@ -35,7 +35,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${outfit.variable} ${figtree.variable} h-full antialiased`}
+      className={`${outfit.variable} ${figtree.variable} h-full scroll-smooth antialiased`}
+      data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col bg-mist text-ink">
         <SiteHeader />

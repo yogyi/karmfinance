@@ -167,7 +167,16 @@ export function QuoteForm() {
             }}
           >
             <SelectTrigger className="h-11 w-full">
-              <SelectValue />
+              <SelectValue>
+                {(value: string | null) =>
+                  ({
+                    "new-car": "New car",
+                    "used-car": "Used car",
+                    "two-wheeler": "Two-wheeler",
+                    commercial: "Commercial",
+                  }[value ?? ""] ?? "Choose type")
+                }
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="new-car">New car</SelectItem>
@@ -186,7 +195,15 @@ export function QuoteForm() {
             }}
           >
             <SelectTrigger className="h-11 w-full">
-              <SelectValue />
+              <SelectValue>
+                {(value: string | null) =>
+                  ({
+                    salaried: "Salaried",
+                    "self-employed": "Self-employed",
+                    business: "Business owner",
+                  }[value ?? ""] ?? "Choose employment")
+                }
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="salaried">Salaried</SelectItem>
