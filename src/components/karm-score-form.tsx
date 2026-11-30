@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { DemoFillBar } from "@/components/demo-fill";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -11,6 +12,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  demoKarmProfiles,
+  type DemoApplicantKey,
+} from "@/lib/demo-data";
 import { computeKarmScore, type KarmInputs } from "@/lib/scoring";
 import { LinkButton } from "@/components/link-button";
 
@@ -42,6 +47,11 @@ export function KarmScoreForm() {
     setSubmitted(true);
   }
 
+  function fillDemo(key: DemoApplicantKey) {
+    setForm(demoKarmProfiles[key].inputs);
+    setSubmitted(true);
+  }
+
   return (
     <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
       <div className="space-y-6 rounded-[1.75rem] border border-forest/15 bg-white/90 p-6 shadow-[0_30px_80px_-48px_rgba(6,26,28,0.55)] sm:p-8">
@@ -51,6 +61,11 @@ export function KarmScoreForm() {
             Financial, banking and documentation signals that power KARM SCORE.
           </p>
         </div>
+
+        <DemoFillBar
+          onPick={fillDemo}
+          hint="Load Strong / Fair / Building sample profiles and watch the score update."
+        />
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div className="space-y-2 sm:col-span-2">

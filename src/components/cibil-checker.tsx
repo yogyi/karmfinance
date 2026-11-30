@@ -2,9 +2,14 @@
 
 import { useState } from "react";
 import { Loader2, ShieldCheck } from "lucide-react";
+import { DemoFillBar } from "@/components/demo-fill";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import {
+  demoApplicants,
+  type DemoApplicantKey,
+} from "@/lib/demo-data";
 import {
   computeDemoCibil,
   isValidPan,
@@ -19,6 +24,15 @@ export function CibilChecker() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<CibilResult | null>(null);
+
+  function fillDemo(key: DemoApplicantKey) {
+    const d = demoApplicants[key];
+    setFullName(d.fullName);
+    setPan(d.pan);
+    setMobile(d.mobile);
+    setError("");
+    setResult(null);
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -72,6 +86,11 @@ export function CibilChecker() {
             </p>
           </div>
         </div>
+
+        <DemoFillBar
+          onPick={fillDemo}
+          hint="Pick a sample borrower, then tap Check CIBIL score."
+        />
 
         <div className="space-y-2">
           <Label htmlFor="name">Full name</Label>

@@ -84,8 +84,9 @@ export default function DashboardPage() {
               Applications, sanctions & disbursements
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/65">
-              Sample CRM + revenue tracking data for soft launch demos. Connect your
-              database when ready.
+              Sample CRM + revenue tracking data for soft launch demos. Use{" "}
+              <span className="text-signal">Demo data</span> on CIBIL, KARM SCORE or
+              Apply to create a fresh reference, then return here to review the pipeline.
             </p>
           </div>
           <LinkButton href="/apply" className="bg-signal text-signal-foreground hover:bg-signal/90">

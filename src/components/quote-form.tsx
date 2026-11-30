@@ -14,6 +14,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { DemoFillBar } from "@/components/demo-fill";
+import {
+  demoApplicants,
+  type DemoApplicantKey,
+} from "@/lib/demo-data";
 import { site } from "@/lib/site";
 import { LinkButton } from "@/components/link-button";
 
@@ -65,6 +70,22 @@ export function QuoteForm() {
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
+  }
+
+  function fillDemo(key: DemoApplicantKey) {
+    const d = demoApplicants[key];
+    setForm({
+      name: d.fullName,
+      phone: d.mobile,
+      city: d.city,
+      product: d.product,
+      amount: d.amount,
+      employment: d.employment,
+      income: d.income,
+      notes: d.notes,
+    });
+    setStatus("idle");
+    setError("");
   }
 
   async function onSubmit(e: React.FormEvent) {
@@ -136,6 +157,10 @@ export function QuoteForm() {
       onSubmit={onSubmit}
       className="space-y-5 rounded-[1.75rem] border border-forest/15 bg-white p-6 shadow-[0_30px_80px_-48px_rgba(6,26,28,0.45)] sm:p-8"
     >
+      <DemoFillBar
+        onPick={fillDemo}
+        hint="Fill a sample application, then submit to get a demo reference ID."
+      />
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
           <Label htmlFor="name">Full name</Label>
