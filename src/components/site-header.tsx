@@ -3,6 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
 import { Menu, Phone, X } from "lucide-react";
 import { BrandMark } from "@/components/brand";
 import { LinkButton } from "@/components/link-button";
@@ -12,14 +19,38 @@ import { cn } from "@/lib/utils";
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (current) => {
+    if (reduce || open) {
+      setHidden(false);
+      return;
+    }
+    const previous = scrollY.getPrevious() ?? 0;
+    const diff = current - previous;
+    if (current < 48) {
+      setHidden(false);
+      return;
+    }
+    if (diff > 4) setHidden(true);
+    else if (diff < -4) setHidden(false);
+  });
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/85 text-white backdrop-blur-xl">
+    <motion.header
+      className="sticky top-0 z-50 border-b border-white/10 bg-ink/85 text-white backdrop-blur-xl"
+      initial={false}
+      animate={hidden ? { y: "-100%" } : { y: 0 }}
+      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <BrandMark tone="light" />
         <nav className="hidden items-center gap-1 md:flex">
           {nav.map((item) => {
-            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            const active =
+              pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
@@ -44,7 +75,10 @@ export function SiteHeader() {
             <Phone className="size-3.5" />
             {site.phoneDisplay}
           </a>
-          <LinkButton href="/apply" className="bg-signal text-signal-foreground hover:bg-signal/90">
+          <LinkButton
+            href="/apply"
+            className="bg-signal text-signal-foreground hover:bg-signal/90"
+          >
             Apply now
           </LinkButton>
         </div>
@@ -57,25 +91,38 @@ export function SiteHeader() {
           {open ? <X className="size-5" /> : <Menu className="size-5" />}
         </button>
       </div>
-      {open ? (
-        <div className="border-t border-white/10 px-4 py-4 md:hidden">
-          <nav className="flex flex-col gap-1">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            key="mobile-nav"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="overflow-hidden border-t border-white/10 md:hidden"
+          >
+            <nav className="flex flex-col gap-1 px-4 py-4">
+              {nav.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="rounded-lg px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <LinkButton
+                href="/apply"
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-3 text-base text-white/85 hover:bg-white/5"
+                className="mt-2 bg-signal text-signal-foreground hover:bg-signal/90"
               >
-                {item.label}
-              </Link>
-            ))}
-            <LinkButton href="/apply" onClick={() => setOpen(false)} className="mt-2 bg-signal text-signal-foreground hover:bg-signal/90">
-              Apply now
-            </LinkButton>
-          </nav>
-        </div>
-      ) : null}
-    </header>
+                Apply now
+              </LinkButton>
+            </nav>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </motion.header>
   );
 }
