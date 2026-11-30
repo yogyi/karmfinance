@@ -32,19 +32,19 @@ import {
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
+/** Slide-up only — keep opacity at 1 so content never blanks. */
 const heroContainer = {
   hidden: {},
   visible: {
-    transition: { staggerChildren: 0.1, delayChildren: 0.12 },
+    transition: { staggerChildren: 0.09, delayChildren: 0.06 },
   },
 };
 
 const heroItem = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { y: 16 },
   visible: {
-    opacity: 1,
     y: 0,
-    transition: { duration: 0.6, ease: easeOut },
+    transition: { duration: 0.5, ease: easeOut },
   },
 };
 
@@ -61,7 +61,7 @@ export function HomeView() {
           className="pointer-events-none absolute -right-24 top-24 size-[28rem] rounded-full border border-signal/20"
           animate={
             reduce
-              ? undefined
+              ? { opacity: 0.4 }
               : {
                   scale: [1, 1.04, 1],
                   opacity: [0.35, 0.55, 0.35],

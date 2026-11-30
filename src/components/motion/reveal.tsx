@@ -1,39 +1,33 @@
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  type HTMLMotionProps,
-  type Variants,
-} from "motion/react";
+import { motion, useReducedMotion, type Variants } from "motion/react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
+/** Slide only — never opacity:0, so the page cannot go blank. */
 const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { y: 18 },
   visible: {
-    opacity: 1,
     y: 0,
-    transition: { duration: 0.55, ease: easeOut },
+    transition: { duration: 0.5, ease: easeOut },
   },
 };
 
 const fade: Variants = {
-  hidden: { opacity: 0 },
+  hidden: { y: 10 },
   visible: {
-    opacity: 1,
-    transition: { duration: 0.45, ease: easeOut },
+    y: 0,
+    transition: { duration: 0.4, ease: easeOut },
   },
 };
 
 const scaleIn: Variants = {
-  hidden: { opacity: 0, scale: 0.96 },
+  hidden: { scale: 0.98 },
   visible: {
-    opacity: 1,
     scale: 1,
-    transition: { duration: 0.5, ease: easeOut },
+    transition: { duration: 0.45, ease: easeOut },
   },
 };
 
@@ -41,8 +35,8 @@ const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.06,
+      staggerChildren: 0.07,
+      delayChildren: 0.04,
     },
   },
 };
@@ -51,16 +45,12 @@ type RevealProps = {
   children: ReactNode;
   className?: string;
   variant?: "fadeUp" | "fade" | "scale";
-  delay?: number;
-  as?: keyof typeof motion;
-} & Omit<HTMLMotionProps<"div">, "children" | "variants" | "initial" | "whileInView" | "animate">;
+};
 
 export function Reveal({
   children,
   className,
   variant = "fadeUp",
-  delay = 0,
-  ...props
 }: RevealProps) {
   const reduce = useReducedMotion();
   const variants =
@@ -76,9 +66,7 @@ export function Reveal({
       variants={variants}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.2, margin: "0px 0px -40px 0px" }}
-      transition={{ delay }}
-      {...props}
+      viewport={{ once: true, amount: 0.12 }}
     >
       {children}
     </motion.div>
@@ -101,7 +89,7 @@ export function Stagger({ children, className }: StaggerProps) {
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0.15, margin: "0px 0px -32px 0px" }}
+      viewport={{ once: true, amount: 0.1 }}
     >
       {children}
     </motion.div>
@@ -150,8 +138,7 @@ export function MotionCard({ children, className }: MotionCardProps) {
   return (
     <motion.div
       className={classes}
-      variants={fadeUp}
-      whileHover={{ y: -4, transition: { duration: 0.25, ease: easeOut } }}
+      whileHover={{ y: -4, transition: { duration: 0.22, ease: easeOut } }}
       whileTap={{ scale: 0.99 }}
     >
       {children}

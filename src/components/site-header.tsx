@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
@@ -20,11 +20,16 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [ready, setReady] = useState(false);
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
 
+  useEffect(() => {
+    setReady(true);
+  }, []);
+
   useMotionValueEvent(scrollY, "change", (current) => {
-    if (reduce || open) {
+    if (!ready || reduce || open) {
       setHidden(false);
       return;
     }
@@ -34,15 +39,15 @@ export function SiteHeader() {
       setHidden(false);
       return;
     }
-    if (diff > 4) setHidden(true);
-    else if (diff < -4) setHidden(false);
+    if (diff > 6) setHidden(true);
+    else if (diff < -6) setHidden(false);
   });
 
   return (
     <motion.header
       className="sticky top-0 z-50 border-b border-white/10 bg-ink/85 text-white backdrop-blur-xl"
       initial={false}
-      animate={hidden ? { y: "-100%" } : { y: 0 }}
+      animate={ready && hidden ? { y: "-100%" } : { y: 0 }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
