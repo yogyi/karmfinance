@@ -8,47 +8,67 @@ export const metadata: Metadata = {
 };
 
 const pipeline = [
-  { stage: "Lead captured", count: 28, tone: "bg-mist text-forest" },
-  { stage: "KARM SCORE done", count: 19, tone: "bg-mist text-forest" },
-  { stage: "Docs in review", count: 11, tone: "bg-amber-50 text-amber-900" },
-  { stage: "Lender matched", count: 8, tone: "bg-sky-50 text-sky-900" },
-  { stage: "Sanctioned", count: 5, tone: "bg-emerald-50 text-emerald-900" },
-  { stage: "Disbursed", count: 3, tone: "bg-signal/40 text-signal-foreground" },
+  { stage: "Lead captured", count: 42, tone: "bg-mist text-forest" },
+  { stage: "KARM SCORE done", count: 31, tone: "bg-mist text-forest" },
+  { stage: "Docs in review", count: 16, tone: "bg-amber-50 text-amber-900" },
+  { stage: "Lender matched", count: 12, tone: "bg-sky-50 text-sky-900" },
+  { stage: "Sanctioned", count: 7, tone: "bg-emerald-50 text-emerald-900" },
+  { stage: "Disbursed", count: 4, tone: "bg-signal/40 text-signal-foreground" },
 ];
 
 const cases = [
   {
     id: "KF-8F2A1C",
     name: "Ananya Mehta",
-    product: "Personal financing",
+    product: "Loan against securities",
     score: 78,
     status: "Lender matched",
-    amount: "₹6.5 L",
+    amount: "₹2.4 Cr",
+    partner: "NBFC-A",
   },
   {
     id: "KF-3C91D0",
     name: "Vikram Shah",
-    product: "Business financing",
+    product: "Receivables / factoring",
     score: 71,
     status: "Docs in review",
-    amount: "₹18 L",
+    amount: "₹85 L",
+    partner: "Pending",
   },
   {
     id: "KF-AA12E4",
     name: "Sana Qureshi",
-    product: "Refinance / top-up",
+    product: "Mortgage-backed",
     score: 84,
     status: "Sanctioned",
-    amount: "₹4.2 L",
+    amount: "₹6.0 Cr",
+    partner: "Bank-B",
   },
   {
     id: "KF-77B0F9",
     name: "Rahul Iyer",
-    product: "Asset-backed",
+    product: "Structured credit",
     score: 66,
     status: "KARM SCORE done",
-    amount: "₹9 L",
+    amount: "₹3.5 Cr",
+    partner: "—",
   },
+  {
+    id: "KF-11D4E2",
+    name: "Kabir Sethi",
+    product: "Structured credit",
+    score: 80,
+    status: "Disbursed",
+    amount: "₹5.0 Cr",
+    partner: "NBFC-C",
+  },
+];
+
+const revenue = [
+  { label: "Month pipeline", value: "₹48.2 Cr" },
+  { label: "Sanctioned MTD", value: "₹11.0 Cr" },
+  { label: "Disbursed MTD", value: "₹5.0 Cr" },
+  { label: "Est. commission", value: "₹18.4 L" },
 ];
 
 export default function DashboardPage() {
@@ -64,8 +84,8 @@ export default function DashboardPage() {
               Applications, sanctions & disbursements
             </h1>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/65">
-              Sample data illustrating CRM pipeline and tracking from the roadmap.
-              Connect your database when ready — this view stays the ops surface.
+              Sample CRM + revenue tracking data for soft launch demos. Connect your
+              database when ready.
             </p>
           </div>
           <LinkButton href="/apply" className="bg-signal text-signal-foreground hover:bg-signal/90">
@@ -75,12 +95,18 @@ export default function DashboardPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {revenue.map((item) => (
+            <div key={item.label} className="rounded-[1.35rem] border border-forest/10 bg-white px-5 py-4">
+              <p className="text-sm text-muted-foreground">{item.label}</p>
+              <p className="mt-2 font-heading text-2xl font-semibold text-forest">{item.value}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pipeline.map((item) => (
-            <div
-              key={item.stage}
-              className={`rounded-[1.35rem] px-5 py-4 ${item.tone}`}
-            >
+            <div key={item.stage} className={`rounded-[1.35rem] px-5 py-4 ${item.tone}`}>
               <p className="text-sm font-medium opacity-80">{item.stage}</p>
               <p className="mt-2 font-heading text-3xl font-semibold">{item.count}</p>
             </div>
@@ -90,7 +116,7 @@ export default function DashboardPage() {
         <div className="mt-10 overflow-hidden rounded-[1.75rem] border border-forest/10 bg-white">
           <div className="border-b border-forest/10 px-5 py-4">
             <h2 className="font-heading text-xl font-semibold">Active cases</h2>
-            <p className="text-sm text-muted-foreground">Sample profiles for walkthrough</p>
+            <p className="text-sm text-muted-foreground">Sample profiles across product lines</p>
           </div>
           <div className="overflow-x-auto">
             <table className="min-w-full text-left text-sm">
@@ -101,6 +127,7 @@ export default function DashboardPage() {
                   <th className="px-5 py-3 font-medium">Product</th>
                   <th className="px-5 py-3 font-medium">KARM SCORE</th>
                   <th className="px-5 py-3 font-medium">Amount</th>
+                  <th className="px-5 py-3 font-medium">Partner</th>
                   <th className="px-5 py-3 font-medium">Status</th>
                 </tr>
               </thead>
@@ -112,6 +139,7 @@ export default function DashboardPage() {
                     <td className="px-5 py-4">{c.product}</td>
                     <td className="px-5 py-4 font-semibold text-forest">{c.score}</td>
                     <td className="px-5 py-4">{c.amount}</td>
+                    <td className="px-5 py-4">{c.partner}</td>
                     <td className="px-5 py-4">
                       <span className="rounded-full bg-mist px-2.5 py-1 text-xs font-medium text-forest">
                         {c.status}

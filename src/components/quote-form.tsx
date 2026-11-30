@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -28,10 +29,10 @@ type FormState = {
 };
 
 const productLabels: Record<string, string> = {
-  personal: "Personal financing",
-  business: "Business financing",
-  asset: "Asset-backed financing",
-  refinance: "Refinance / top-up",
+  "loan-against-securities": "Loan against securities",
+  "receivables-factoring": "Receivables / factoring",
+  "mortgage-backed": "Mortgage-backed loans",
+  "structured-credit": "Structured credit",
 };
 
 const employmentLabels: Record<string, string> = {
@@ -41,13 +42,18 @@ const employmentLabels: Record<string, string> = {
 };
 
 export function QuoteForm() {
+  const params = useSearchParams();
+  const initialProduct = useMemo(() => {
+    const p = params.get("product") ?? "loan-against-securities";
+    return p in productLabels ? p : "loan-against-securities";
+  }, [params]);
   const [form, setForm] = useState<FormState>({
     name: "",
     phone: "",
     city: "",
-    product: "personal",
-    amount: "500000",
-    employment: "salaried",
+    product: initialProduct,
+    amount: "5000000",
+    employment: "business",
     income: "",
     notes: "",
   });
@@ -174,15 +180,15 @@ export function QuoteForm() {
             <SelectTrigger className="h-11 w-full">
               <SelectValue>
                 {(value: string | null) =>
-                  productLabels[value ?? "personal"] ?? "Choose"
+                  productLabels[value ?? "loan-against-securities"] ?? "Choose"
                 }
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="personal">Personal financing</SelectItem>
-              <SelectItem value="business">Business financing</SelectItem>
-              <SelectItem value="asset">Asset-backed financing</SelectItem>
-              <SelectItem value="refinance">Refinance / top-up</SelectItem>
+              <SelectItem value="loan-against-securities">Loan against securities</SelectItem>
+              <SelectItem value="receivables-factoring">Receivables / factoring</SelectItem>
+              <SelectItem value="mortgage-backed">Mortgage-backed loans</SelectItem>
+              <SelectItem value="structured-credit">Structured credit</SelectItem>
             </SelectContent>
           </Select>
         </div>
