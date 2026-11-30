@@ -6,12 +6,16 @@ import { cn } from "@/lib/utils";
 
 const easeOut = [0.22, 1, 0.36, 1] as const;
 
-/** Slide only — never opacity:0, so the page cannot go blank. */
+/**
+ * SAFETY RULE: never animate opacity on content.
+ * Blank-page bug was caused by opacity:0 before hydration.
+ * Use y / scale only. Decorative layers may pulse opacity separately.
+ */
 const fadeUp: Variants = {
   hidden: { y: 18 },
   visible: {
     y: 0,
-    transition: { duration: 0.5, ease: easeOut },
+    transition: { type: "spring", stiffness: 120, damping: 22, mass: 0.8 },
   },
 };
 
@@ -24,10 +28,10 @@ const fade: Variants = {
 };
 
 const scaleIn: Variants = {
-  hidden: { scale: 0.98 },
+  hidden: { scale: 0.985 },
   visible: {
     scale: 1,
-    transition: { duration: 0.45, ease: easeOut },
+    transition: { type: "spring", stiffness: 140, damping: 24 },
   },
 };
 
@@ -40,6 +44,9 @@ const staggerContainer: Variants = {
     },
   },
 };
+
+/** Always keep text readable even if a Motion style race occurs. */
+const contentSafety = { opacity: 1 as const };
 
 type RevealProps = {
   children: ReactNode;
@@ -57,12 +64,18 @@ export function Reveal({
     variant === "fade" ? fade : variant === "scale" ? scaleIn : fadeUp;
 
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} data-kf-motion>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
       className={className}
+      data-kf-motion
+      style={contentSafety}
       variants={variants}
       initial="hidden"
       whileInView="visible"
@@ -81,11 +94,17 @@ type StaggerProps = {
 export function Stagger({ children, className }: StaggerProps) {
   const reduce = useReducedMotion();
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} data-kf-motion>
+        {children}
+      </div>
+    );
   }
   return (
     <motion.div
       className={className}
+      data-kf-motion
+      style={contentSafety}
       variants={staggerContainer}
       initial="hidden"
       whileInView="visible"
@@ -112,11 +131,20 @@ export function StaggerItem({
     variant === "fade" ? fade : variant === "scale" ? scaleIn : fadeUp;
 
   if (reduce) {
-    return <div className={className}>{children}</div>;
+    return (
+      <div className={className} data-kf-motion>
+        {children}
+      </div>
+    );
   }
 
   return (
-    <motion.div className={className} variants={variants}>
+    <motion.div
+      className={className}
+      data-kf-motion
+      style={contentSafety}
+      variants={variants}
+    >
       {children}
     </motion.div>
   );
@@ -132,14 +160,49 @@ export function MotionCard({ children, className }: MotionCardProps) {
   const classes = cn(className);
 
   if (reduce) {
-    return <div className={classes}>{children}</div>;
+    return (
+      <div className={classes} data-kf-motion>
+        {children}
+      </div>
+    );
   }
 
   return (
     <motion.div
       className={classes}
-      whileHover={{ y: -4, transition: { duration: 0.22, ease: easeOut } }}
-      whileTap={{ scale: 0.99 }}
+      data-kf-motion
+      style={contentSafety}
+      whileHover={{
+        y: -5,
+        scale: 1.01,
+        transition: { type: "spring", stiffness: 320, damping: 24 },
+      }}
+      whileTap={{ scale: 0.985 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** Subtle press feedback for buttons/chips — no opacity. */
+type PressableProps = {
+  children: ReactNode;
+  className?: string;
+};
+
+export function MotionPressable({ children, className }: PressableProps) {
+  const reduce = useReducedMotion();
+  if (reduce) {
+    return <div className={className}>{children}</div>;
+  }
+  return (
+    <motion.div
+      className={className}
+      data-kf-motion
+      style={contentSafety}
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.97 }}
+      transition={{ type: "spring", stiffness: 400, damping: 22 }}
     >
       {children}
     </motion.div>

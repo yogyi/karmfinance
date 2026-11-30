@@ -2,6 +2,7 @@
 
 import { Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MotionPressable } from "@/components/motion/reveal";
 import {
   demoApplicants,
   type DemoApplicantKey,
@@ -26,16 +27,17 @@ export function DemoFillBar({ onPick, hint }: Props) {
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
         {(Object.keys(demoApplicants) as DemoApplicantKey[]).map((key) => (
-          <Button
-            key={key}
-            type="button"
-            variant="outline"
-            size="sm"
-            className="h-8 border-forest/20 bg-white text-xs"
-            onClick={() => onPick(key)}
-          >
-            {demoApplicants[key].label}
-          </Button>
+          <MotionPressable key={key}>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 border-forest/20 bg-white text-xs"
+              onClick={() => onPick(key)}
+            >
+              {demoApplicants[key].label}
+            </Button>
+          </MotionPressable>
         ))}
       </div>
     </div>

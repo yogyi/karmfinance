@@ -14,6 +14,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { LinkButton } from "@/components/link-button";
 import {
   MotionCard,
+  MotionPressable,
   Reveal,
   Stagger,
   StaggerItem,
@@ -72,30 +73,40 @@ export function HomeView() {
 
         <motion.div
           className="relative mx-auto flex min-h-[88vh] max-w-6xl flex-col justify-end px-4 pb-14 pt-28 sm:px-6 sm:pb-16"
+          data-kf-motion
+          style={{ opacity: 1 }}
           variants={heroContainer}
           initial={reduce ? false : "hidden"}
           animate="visible"
         >
           <motion.p
             variants={heroItem}
+            data-kf-motion
+            style={{ opacity: 1 }}
             className="text-xs font-semibold uppercase tracking-[0.28em] text-signal/90"
           >
             Secured · structured · score-led · {site.roadmapDate}
           </motion.p>
           <motion.p
             variants={heroItem}
+            data-kf-motion
+            style={{ opacity: 1 }}
             className="mt-5 font-heading text-5xl font-semibold tracking-tight text-signal sm:text-7xl md:text-8xl"
           >
             KARM Finance
           </motion.p>
           <motion.h1
             variants={heroItem}
+            data-kf-motion
+            style={{ opacity: 1 }}
             className="mt-5 max-w-3xl font-heading text-3xl font-semibold leading-[1.08] tracking-tight sm:text-5xl"
           >
             Capital with clarity — starting with KARM SCORE.
           </motion.h1>
           <motion.p
             variants={heroItem}
+            data-kf-motion
+            style={{ opacity: 1 }}
             className="mt-5 max-w-2xl text-base leading-relaxed text-white/72 sm:text-lg"
           >
             Credit intelligence, secured product lines, multi-lender routing and
@@ -104,24 +115,30 @@ export function HomeView() {
           </motion.p>
           <motion.div
             variants={heroItem}
+            data-kf-motion
+            style={{ opacity: 1 }}
             className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
-            <LinkButton
-              href="/products"
-              size="lg"
-              className="h-12 bg-signal px-7 text-base text-signal-foreground hover:bg-signal/90"
-            >
-              Explore products
-              <ArrowRight className="size-4" />
-            </LinkButton>
-            <LinkButton
-              href="/cibil"
-              size="lg"
-              variant="outline"
-              className="h-12 border-white/25 bg-white/5 px-7 text-base text-white hover:bg-white/10 hover:text-white"
-            >
-              Check CIBIL score
-            </LinkButton>
+            <MotionPressable>
+              <LinkButton
+                href="/products"
+                size="lg"
+                className="h-12 bg-signal px-7 text-base text-signal-foreground hover:bg-signal/90"
+              >
+                Explore products
+                <ArrowRight className="size-4" />
+              </LinkButton>
+            </MotionPressable>
+            <MotionPressable>
+              <LinkButton
+                href="/cibil"
+                size="lg"
+                variant="outline"
+                className="h-12 border-white/25 bg-white/5 px-7 text-base text-white hover:bg-white/10 hover:text-white"
+              >
+                Check CIBIL score
+              </LinkButton>
+            </MotionPressable>
           </motion.div>
         </motion.div>
       </section>
