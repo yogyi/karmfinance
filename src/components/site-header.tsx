@@ -45,7 +45,7 @@ export function SiteHeader() {
             {site.phoneDisplay}
           </a>
           <LinkButton href="/apply" className="bg-signal text-signal-foreground hover:bg-signal/90">
-            Get loan quote
+            Apply now
           </LinkButton>
         </div>
         <button
@@ -71,7 +71,7 @@ export function SiteHeader() {
               </Link>
             ))}
             <LinkButton href="/apply" onClick={() => setOpen(false)} className="mt-2 bg-signal text-signal-foreground hover:bg-signal/90">
-              Get loan quote
+              Apply now
             </LinkButton>
           </nav>
         </div>

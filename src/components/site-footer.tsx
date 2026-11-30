@@ -9,8 +9,8 @@ export function SiteFooter() {
         <div>
           <BrandMark tone="light" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
-            Financing India&apos;s vehicles with speed, trust, and transparency —
-            new cars, used cars, and two-wheelers.
+            Credit intelligence, KARM SCORE, financing workflows and multi-lender
+            operations — built for live acquisition.
           </p>
         </div>
         <div>
@@ -27,7 +27,7 @@ export function SiteFooter() {
             ))}
             <li>
               <Link href="/apply" className="hover:text-white">
-                Apply for a quote
+                Submit application
               </Link>
             </li>
           </ul>
@@ -63,7 +63,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <p>© 2026 KARM Finance. All rights reserved.</p>
-          <p>Built for clear EMIs, fast approvals, and honest guidance.</p>
+          <p>Mechanism first. Soft launch ready.</p>
         </div>
       </div>
     </footer>

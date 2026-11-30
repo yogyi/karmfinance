@@ -1,167 +1,145 @@
 export const site = {
   name: "KARM Finance",
-  tagline: "Financing made simple",
+  tagline: "Credit intelligence. Financing readiness.",
   description:
-    "Fast approvals and transparent vehicle loans for new cars, used cars, and two-wheelers across India.",
+    "KARM Finance builds the financing mechanism — KARM SCORE, customer profiling, loan workflow, lender matching and operations — ready for live acquisition.",
   phone: "+919996730066",
   phoneDisplay: "+91 99967 30066",
-  altPhone: "+91 98765 43210",
   email: "support@karmfinance.in",
   whatsapp: "919996730066",
+  owner: "@MAANAV",
+  roadmapDate: "20 Nov 2026",
 } as const;
 
 export const nav = [
-  { href: "/loans", label: "Loans" },
-  { href: "/emi", label: "EMI calculator" },
-  { href: "/partners", label: "Partners" },
-  { href: "/about", label: "About" },
+  { href: "/karm-score", label: "KARM SCORE" },
+  { href: "/cibil", label: "CIBIL checker" },
+  { href: "/apply", label: "Apply" },
+  { href: "/dashboard", label: "Dashboard" },
   { href: "/roadmap", label: "30-day plan" },
 ] as const;
 
-export const loanProducts = [
+export const phases = [
   {
-    slug: "new-car",
-    title: "New car loans",
-    summary: "Quick digital approvals for brand-new vehicles with clear EMI and tenure options.",
-    highlights: ["Same-day eligibility check", "Dealer desk support", "Flexible tenure up to 7 years"],
-    rateFrom: "9.75%",
-    tenure: "12–84 months",
-    image:
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    slug: "used-car",
-    title: "Used car loans",
-    summary: "Competitive rates on pre-owned cars with transparent valuation and paperwork help.",
-    highlights: ["Fair valuation guidance", "Refinance options", "Minimal documentation"],
-    rateFrom: "11.25%",
-    tenure: "12–60 months",
-    image:
-      "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    slug: "two-wheeler",
-    title: "Two-wheeler loans",
-    summary: "Easy bike and scooter financing with fast turnaround and low starting EMIs.",
-    highlights: ["Approvals in hours", "Low down payment", "City-wide dealer network"],
-    rateFrom: "10.50%",
-    tenure: "12–48 months",
-    image:
-      "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=1600&q=80",
-  },
-  {
-    slug: "commercial",
-    title: "Commercial vehicles",
-    summary: "Working capital friendly loans for business fleets and commercial use vehicles.",
-    highlights: ["Business KYC support", "Fleet-ready offers", "Dedicated relationship manager"],
-    rateFrom: "12.00%",
-    tenure: "12–60 months",
-    image:
-      "https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=1600&q=80",
-  },
-] as const;
-
-export const partners = [
-  {
-    title: "Lender network",
-    body: "Banks and NBFCs offering competitive rates matched to your profile.",
-  },
-  {
-    title: "Dealer partners",
-    body: "Seamless integration with showrooms and vehicle marketplaces.",
-  },
-  {
-    title: "Tech platform",
-    body: "Digital approvals, status tracking, and transparent offer comparison.",
-  },
-  {
-    title: "Customer care",
-    body: "Human support that guides every step from quote to disbursal.",
-  },
-] as const;
-
-export const testimonials = [
-  {
-    quote:
-      "Getting my two-wheeler loan approved was so quick and transparent. KARM Finance made the whole process stress-free.",
-    name: "Ravi Kumar",
-    place: "Delhi",
-  },
-  {
-    quote:
-      "Competitive rates and seamless dealership integration. Buying my car felt effortless.",
-    name: "Anita Joshi",
-    place: "Mumbai",
-  },
-  {
-    quote:
-      "Clear EMIs, no surprise charges, and someone always available on WhatsApp when I had questions.",
-    name: "Imran Shaikh",
-    place: "Pune",
-  },
-] as const;
-
-export const roadmap = [
-  {
-    week: "Week 1",
-    days: "Days 1–7",
-    title: "Foundation & partner rails",
+    id: "phase-0",
+    days: "Days 0–12",
+    title: "KARM SCORE & data intelligence",
+    priority: "Build the foundational credit-intelligence mechanism first.",
+    outcome:
+      "A working KARM SCORE that gathers, organises and analyses customer data into a financing-readiness profile.",
     items: [
-      "Lock lender and dealer partner shortlist",
-      "Finalize digital approval workflow",
-      "Publish loan product pages with clear eligibility",
-      "Stand up lead capture + WhatsApp handoff",
+      "Develop KARM SCORE calculation framework",
+      "Customer data collection: financial, banking, income, business",
+      "Customer profiling and financial assessment",
+      "Document verification and data validation",
+      "Credit profile and financial risk indicators",
+      "Categorise by financing readiness",
+      "Customer financial profile dashboard",
+      "Data consent, security and access controls",
     ],
   },
   {
-    week: "Week 2",
-    days: "Days 8–14",
-    title: "Customer journey live",
+    id: "phase-1",
+    days: "Days 13–18",
+    title: "Financing mechanism & workflow",
+    priority: "Customer enters the ecosystem and gets assessed.",
+    outcome:
+      "A customer can submit information, complete documentation and have their profile assessed for suitable financing.",
     items: [
-      "Ship EMI calculator and quote form",
-      "Launch new / used / two-wheeler funnels",
-      "Train dealer desk on lead routing",
-      "Instrument conversion tracking",
+      "Finalise financing product categories",
+      "Loan application workflow and forms",
+      "Eligibility rules and document checklists",
+      "Secure document upload",
+      "CRM pipeline and status tracking",
+      "Customer financial profile",
+      "Internal application processing",
+      "Lender and product matching logic",
     ],
   },
   {
-    week: "Week 3",
-    days: "Days 15–21",
-    title: "Ops & support depth",
+    id: "phase-2",
+    days: "Days 19–24",
+    title: "Partner integration & operations",
+    priority: "Multi-institution processing without single-lender dependency.",
+    outcome:
+      "Cases flow through multiple banks and NBFCs with routing, follow-up and disbursement tracking.",
     items: [
-      "Onboard dealer integrations",
-      "Define SLA for callbacks and document review",
-      "Build customer status messaging templates",
-      "Pilot first city cluster campaigns",
+      "DSA onboarding and submission workflow",
+      "Multi-bank and NBFC partner framework",
+      "Map products against eligibility",
+      "Partner documentation requirements",
+      "Lender-wise application routing",
+      "Case follow-up and escalation",
+      "Sanction and disbursement tracking",
+      "Commission and payout tracking",
     ],
   },
   {
-    week: "Week 4",
-    days: "Days 22–30",
-    title: "Scale & refine",
+    id: "phase-3",
+    days: "Days 25–30",
+    title: "Testing, automation & go-live",
+    priority: "Prove the mechanism, then soft launch.",
+    outcome:
+      "A working KARM Finance mechanism ready for live acquisition, processing and partner coordination.",
     items: [
-      "Run lead-gen campaigns across priority cities",
-      "Measure approval conversion by product",
-      "Tune lender routing rules",
-      "Ship polish pass from real applicant feedback",
+      "Test complete customer journey",
+      "Test KARM SCORE on multiple profiles",
+      "Test documents, matching and CRM",
+      "Test notifications and tracking",
+      "Resolve critical bugs",
+      "Soft launch and live processing",
     ],
   },
 ] as const;
 
-export const steps = [
+export const modules = [
   {
-    n: "01",
-    title: "Share basics",
-    body: "Tell us the vehicle type, city, and a rough budget — under two minutes.",
+    name: "KARM SCORE",
+    deliverable: "Credit intelligence and financial readiness mechanism",
+    href: "/karm-score",
   },
   {
-    n: "02",
-    title: "See offers",
-    body: "We match you with lender options and a clear EMI range.",
+    name: "CIBIL Checker",
+    deliverable: "Bureau-style score check to inform readiness",
+    href: "/cibil",
   },
   {
-    n: "03",
-    title: "Get approved",
-    body: "Complete light documentation and move to disbursal with dealer support.",
+    name: "Data Engine",
+    deliverable: "Customer data collection and structured profiles",
+    href: "/apply",
+  },
+  {
+    name: "Application System",
+    deliverable: "Digital loan application workflow",
+    href: "/apply",
+  },
+  {
+    name: "Dashboard",
+    deliverable: "Application, sanction and disbursement tracking",
+    href: "/dashboard",
+  },
+  {
+    name: "Financing Matrix",
+    deliverable: "Product, eligibility and lender mapping",
+    href: "/partners",
+  },
+] as const;
+
+export const financingCategories = [
+  {
+    title: "Personal financing",
+    body: "Salaried and professional profiles with income verification and repayment capacity checks.",
+  },
+  {
+    title: "Business financing",
+    body: "Working capital and growth facilities assessed on business cash flow and banking behaviour.",
+  },
+  {
+    title: "Asset-backed financing",
+    body: "Secured facilities matched to eligibility, documentation and partner product rules.",
+  },
+  {
+    title: "Refinance & top-up",
+    body: "Existing facility review with risk indicators and partner-wise routing.",
   },
 ] as const;

@@ -1,17 +1,15 @@
 # KARM Finance
 
-Customer-facing web app for **KARM Finance** — transparent vehicle loans for new cars, used cars, two-wheelers, and commercial vehicles across India.
-
-Built from the KARM Finance brand and 30-day execution roadmap: loan product pages, EMI calculator, quote capture, partner story, and a public roadmap view.
+Web app for the **KARM Finance — 30-Day Execution Roadmap**: financing mechanism, KARM SCORE, CIBIL checker, application workflow and operations dashboard.
 
 ## Features
 
-- Full-bleed brand home with clear CTA into quote / EMI
-- Loan products with rates, tenure, and highlights
-- Interactive EMI calculator (amount + tenure sliders)
-- Multi-field loan quote form with validation and success state
-- Partners, about, and 30-day execution roadmap pages
-- Mobile-friendly layout and accessible form controls
+- Attractive brand home focused on the financing engine (not vehicle loans)
+- **KARM SCORE** readiness calculator
+- **CIBIL score checker** (demo / deterministic until bureau API is connected)
+- Financing application workflow
+- Sample CRM / sanction / disbursement dashboard
+- Full 30-day roadmap + partner framework pages
 
 ## Run locally
 
@@ -20,21 +18,9 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3847](http://localhost:3847).
-
-Production build:
-
-```bash
-npm run build
-npm start
-```
-
-## Quote API
-
-`POST /api/quote` accepts JSON (`name`, `phone`, `city`, `product`, `amount`, `tenure`, `employment`, `notes`). Requests are validated and logged locally — wire this to your CRM or WhatsApp webhook when ready.
+Open http://localhost:3847
 
 ## Notes
 
-- Contact defaults: `+91 99967 30066`, `support@karmfinance.in`
-- Indicative rates are sample starting points for UX; replace with live lender tables as partners finalize
-- Re-attach the original PDF / WhatsApp voice note if you want week-level roadmap tasks refined further
+- CIBIL results are **sample data** until a live bureau integration is bound
+- Quote submissions log to the server (`POST /api/quote`) for CRM wiring later

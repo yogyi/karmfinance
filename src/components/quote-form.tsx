@@ -1,7 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState } from "react";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { site } from "@/lib/site";
+import { LinkButton } from "@/components/link-button";
 
 type FormState = {
   name: string;
@@ -22,32 +22,40 @@ type FormState = {
   city: string;
   product: string;
   amount: string;
-  tenure: string;
   employment: string;
+  income: string;
   notes: string;
 };
 
-export function QuoteForm() {
-  const params = useSearchParams();
-  const initial = useMemo<FormState>(
-    () => ({
-      name: "",
-      phone: "",
-      city: "",
-      product: params.get("product") ?? "new-car",
-      amount: params.get("amount") ?? "600000",
-      tenure: params.get("tenure") ?? "48",
-      employment: "salaried",
-      notes: "",
-    }),
-    [params],
-  );
+const productLabels: Record<string, string> = {
+  personal: "Personal financing",
+  business: "Business financing",
+  asset: "Asset-backed financing",
+  refinance: "Refinance / top-up",
+};
 
-  const [form, setForm] = useState<FormState>(initial);
+const employmentLabels: Record<string, string> = {
+  salaried: "Salaried",
+  "self-employed": "Self-employed",
+  business: "Business owner",
+};
+
+export function QuoteForm() {
+  const [form, setForm] = useState<FormState>({
+    name: "",
+    phone: "",
+    city: "",
+    product: "personal",
+    amount: "500000",
+    employment: "salaried",
+    income: "",
+    notes: "",
+  });
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">(
     "idle",
   );
   const [error, setError] = useState("");
+  const [reference, setReference] = useState("");
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -56,13 +64,16 @@ export function QuoteForm() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
-    if (!form.name.trim() || !/^[6-9]\d{9}$/.test(form.phone.replace(/\D/g, "").slice(-10))) {
-      setError("Please enter your name and a valid 10-digit Indian mobile number.");
+    if (
+      !form.name.trim() ||
+      !/^[6-9]\d{9}$/.test(form.phone.replace(/\D/g, "").slice(-10))
+    ) {
+      setError("Please enter your name and a valid 10-digit mobile number.");
       setStatus("error");
       return;
     }
     if (!form.city.trim()) {
-      setError("Please share your city so we can route the right partner desk.");
+      setError("City helps us route the right partner desk.");
       setStatus("error");
       return;
     }
@@ -74,45 +85,41 @@ export function QuoteForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      const data = (await res.json()) as { reference?: string };
       if (!res.ok) throw new Error("Request failed");
+      setReference(data.reference ?? "KF-APP");
       setStatus("done");
     } catch {
       setStatus("error");
-      setError("Something went wrong. Call us or try WhatsApp — we are online.");
+      setError("Something went wrong. Call or WhatsApp the desk.");
     }
   }
 
   if (status === "done") {
     return (
-      <div className="rounded-3xl border border-forest/15 bg-white p-8 text-center shadow-[0_20px_60px_-40px_rgba(6,26,28,0.45)]">
+      <div className="rounded-[1.75rem] border border-forest/15 bg-white p-8 text-center shadow-[0_30px_80px_-48px_rgba(6,26,28,0.45)]">
         <CheckCircle2 className="mx-auto size-12 text-forest" />
         <h2 className="mt-4 font-heading text-2xl font-semibold text-ink">
-          Quote request received
+          Application received
         </h2>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-          Thanks {form.name.split(" ")[0]}. Our desk will call{" "}
-          <span className="font-medium text-ink">{form.phone}</span> shortly with
-          matched lender options. Prefer WhatsApp? Message us anytime.
+          Thanks {form.name.split(" ")[0]}. Reference{" "}
+          <span className="font-semibold text-ink">{reference}</span>. Our desk will
+          assess your profile for financing options and call{" "}
+          <span className="font-medium text-ink">{form.phone}</span>.
         </p>
         <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <LinkButton href="/dashboard" className="bg-forest text-primary-foreground hover:bg-forest/90">
+            Open dashboard
+          </LinkButton>
           <a
             href={`https://wa.me/${site.whatsapp}`}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex h-8 items-center justify-center rounded-lg bg-forest px-2.5 text-sm font-medium text-primary-foreground hover:bg-forest/90"
+            className="inline-flex h-8 items-center justify-center rounded-lg border border-forest/20 px-3 text-sm font-medium"
           >
-            Continue on WhatsApp
+            WhatsApp desk
           </a>
-          <Button
-            type="button"
-            variant="outline"
-            onClick={() => {
-              setStatus("idle");
-              setForm(initial);
-            }}
-          >
-            Submit another
-          </Button>
         </div>
       </div>
     );
@@ -121,7 +128,7 @@ export function QuoteForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="space-y-5 rounded-3xl border border-forest/15 bg-white p-6 shadow-[0_20px_60px_-40px_rgba(6,26,28,0.45)] sm:p-8"
+      className="space-y-5 rounded-[1.75rem] border border-forest/15 bg-white p-6 shadow-[0_30px_80px_-48px_rgba(6,26,28,0.45)] sm:p-8"
     >
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-2 sm:col-span-2">
@@ -130,19 +137,18 @@ export function QuoteForm() {
             id="name"
             value={form.name}
             onChange={(e) => update("name", e.target.value)}
-            placeholder="As on your PAN"
+            placeholder="As on KYC"
             className="h-11"
             required
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="phone">Mobile number</Label>
+          <Label htmlFor="phone">Mobile</Label>
           <Input
             id="phone"
             inputMode="numeric"
             value={form.phone}
             onChange={(e) => update("phone", e.target.value)}
-            placeholder="10-digit mobile"
             className="h-11"
             required
           />
@@ -153,13 +159,12 @@ export function QuoteForm() {
             id="city"
             value={form.city}
             onChange={(e) => update("city", e.target.value)}
-            placeholder="Delhi, Mumbai, Pune…"
             className="h-11"
             required
           />
         </div>
         <div className="space-y-2">
-          <Label>Vehicle type</Label>
+          <Label>Financing category</Label>
           <Select
             value={form.product}
             onValueChange={(v) => {
@@ -169,20 +174,15 @@ export function QuoteForm() {
             <SelectTrigger className="h-11 w-full">
               <SelectValue>
                 {(value: string | null) =>
-                  ({
-                    "new-car": "New car",
-                    "used-car": "Used car",
-                    "two-wheeler": "Two-wheeler",
-                    commercial: "Commercial",
-                  }[value ?? ""] ?? "Choose type")
+                  productLabels[value ?? "personal"] ?? "Choose"
                 }
               </SelectValue>
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="new-car">New car</SelectItem>
-              <SelectItem value="used-car">Used car</SelectItem>
-              <SelectItem value="two-wheeler">Two-wheeler</SelectItem>
-              <SelectItem value="commercial">Commercial</SelectItem>
+              <SelectItem value="personal">Personal financing</SelectItem>
+              <SelectItem value="business">Business financing</SelectItem>
+              <SelectItem value="asset">Asset-backed financing</SelectItem>
+              <SelectItem value="refinance">Refinance / top-up</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -197,11 +197,7 @@ export function QuoteForm() {
             <SelectTrigger className="h-11 w-full">
               <SelectValue>
                 {(value: string | null) =>
-                  ({
-                    salaried: "Salaried",
-                    "self-employed": "Self-employed",
-                    business: "Business owner",
-                  }[value ?? ""] ?? "Choose employment")
+                  employmentLabels[value ?? "salaried"] ?? "Choose"
                 }
               </SelectValue>
             </SelectTrigger>
@@ -213,7 +209,7 @@ export function QuoteForm() {
           </Select>
         </div>
         <div className="space-y-2">
-          <Label htmlFor="amount">Approx. loan amount (₹)</Label>
+          <Label htmlFor="amount">Required amount (₹)</Label>
           <Input
             id="amount"
             inputMode="numeric"
@@ -223,22 +219,22 @@ export function QuoteForm() {
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="tenure">Preferred tenure (months)</Label>
+          <Label htmlFor="income">Monthly income (₹)</Label>
           <Input
-            id="tenure"
+            id="income"
             inputMode="numeric"
-            value={form.tenure}
-            onChange={(e) => update("tenure", e.target.value)}
+            value={form.income}
+            onChange={(e) => update("income", e.target.value)}
             className="h-11"
           />
         </div>
         <div className="space-y-2 sm:col-span-2">
-          <Label htmlFor="notes">Anything else? (optional)</Label>
+          <Label htmlFor="notes">Notes (optional)</Label>
           <Textarea
             id="notes"
             value={form.notes}
             onChange={(e) => update("notes", e.target.value)}
-            placeholder="Dealer name, vehicle model, timeline…"
+            placeholder="Purpose, existing facilities, preferred tenure…"
             rows={3}
           />
         </div>
@@ -256,15 +252,12 @@ export function QuoteForm() {
         {status === "loading" ? (
           <>
             <Loader2 className="size-4 animate-spin" />
-            Sending…
+            Submitting…
           </>
         ) : (
-          "Get my loan quote"
+          "Submit financing application"
         )}
       </Button>
-      <p className="text-center text-xs text-muted-foreground">
-        No hard credit pull for this first quote. We call before sharing your details with lenders.
-      </p>
     </form>
   );
 }

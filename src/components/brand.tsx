@@ -49,7 +49,7 @@ export function BrandMark({
             light ? "text-white/55" : "text-muted-foreground",
           )}
         >
-          Vehicle loans
+          Financing engine
         </span>
       </span>
     </Link>
